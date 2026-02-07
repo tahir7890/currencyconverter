@@ -1,0 +1,42 @@
+{
+  "name": "currency-converter",
+  "version": "1.0.0",
+  "description": "A modern, responsive web application for converting currencies with live exchange rates",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": [
+    "currency",
+    "converter",
+    "exchange-rates",
+    "javascript",
+    "html5",
+    "css3",
+    "responsive",
+    "dark-mode",
+    "api"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/currency-converter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/currency-converter/issues"
+  },
+  "homepage": "https://github.com/yourusername/currency-converter#readme",
+  "devDependencies": {},
+  "dependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

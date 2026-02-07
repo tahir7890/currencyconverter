@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter - Live Exchange Rates</title>
+    <meta name="description" content="Convert currencies with live exchange rates. Beautiful, responsive design with dark mode support.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-exchange-alt"></i> Currency Converter</h1>
+            <div class="header-controls">
+                <button id="refresh-rates" class="refresh-btn" title="Refresh exchange rates">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+                <button id="theme-toggle" class="theme-toggle" title="Toggle dark/light theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="converter-card">
+                <div class="input-group">
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" placeholder="Enter amount to convert" min="0" step="0.01">
+                </div>
+
+                <div class="currency-selectors">
+                    <div class="currency-selector">
+                        <label for="from-currency">From</label>
+                        <select id="from-currency">
+                            <option value="AED">AED - UAE Dirham</option>
+                            <option value="ALL">ALL - Albanian Lek</option>
+                            <option value="AMD">AMD - Armenian Dram</option>
+                            <option value="ARS">ARS - Argentine Peso</option>
+                            <option value="ATS">ATS - Austrian Schilling</option>
+                            <option value="AUD">AUD - Australian Dollar</option>
+                            <option value="AZN">AZN - Azerbaijani Manat</option>
+                            <option value="BAM">BAM - Bosnia-Herzegovina Convertible Mark</option>
+                            <option value="BDT">BDT - Bangladeshi Taka</option>
+                            <option value="BEF">BEF - Belgian Franc</option>
+                            <option value="BGN">BGN - Bulgarian Lev</option>
+                            <option value="BHD">BHD - Bahraini Dinar</option>
+                            <option value="BRL">BRL - Brazilian Real</option>
+                            <option value="BYN">BYN - Belarusian Ruble</option>
+                            <option value="CAD">CAD - Canadian Dollar</option>
+                            <option value="CHF">CHF - Swiss Franc</option>
+                            <option value="CNY">CNY - Chinese Yuan</option>
+                            <option value="CYP">CYP - Cypriot Pound</option>
+                            <option value="CZK">CZK - Czech Koruna</option>
+                            <option value="DEM">DEM - German Mark</option>
+                            <option value="DKK">DKK - Danish Krone</option>
+                            <option value="EGP">EGP - Egyptian Pound</option>
+                            <option value="EEK">EEK - Estonian Kroon</option>
+                            <option value="ESP">ESP - Spanish Peseta</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="FIM">FIM - Finnish Markka</option>
+                            <option value="FRF">FRF - French Franc</option>
+                            <option value="GBP">GBP - British Pound</option>
+                            <option value="GEL">GEL - Georgian Lari</option>
+                            <option value="GHS">GHS - Ghanaian Cedi</option>
+                            <option value="HKD">HKD - Hong Kong Dollar</option>
+                            <option value="HRK">HRK - Croatian Kuna</option>
+                            <option value="HUF">HUF - Hungarian Forint</option>
+                            <option value="IDR">IDR - Indonesian Rupiah</option>
+                            <option value="ILS">ILS - Israeli Shekel</option>
+                            <option value="INR">INR - Indian Rupee</option>
+                            <option value="IEP">IEP - Irish Pound</option>
+                            <option value="ISK">ISK - Icelandic Króna</option>
+                            <option value="ITL">ITL - Italian Lira</option>
+                            <option value="JOD">JOD - Jordanian Dinar</option>
+                            <option value="JPY">JPY - Japanese Yen</option>
+                            <option value="KES">KES - Kenyan Shilling</option>
+                            <option value="KHR">KHR - Cambodian Riel</option>
+                            <option value="KWD">KWD - Kuwaiti Dinar</option>
+                            <option value="KZT">KZT - Kazakhstani Tenge</option>
+                            <option value="LAK">LAK - Lao Kip</option>
+                            <option value="LBP">LBP - Lebanese Pound</option>
+                            <option value="LKR">LKR - Sri Lankan Rupee</option>
+                            <option value="LVL">LVL - Latvian Lats</option>
+                            <option value="LTL">LTL - Lithuanian Litas</option>
+                            <option value="MAD">MAD - Moroccan Dirham</option>
+                            <option value="MDL">MDL - Moldovan Leu</option>
+                            <option value="MKD">MKD - Macedonian Denar</option>
+                            <option value="MMK">MMK - Myanmar Kyat</option>
+                            <option value="MNT">MNT - Mongolian Tugrik</option>
+                            <option value="MTL">MTL - Maltese Lira</option>
+                            <option value="MYR">MYR - Malaysian Ringgit</option>
+                            <option value="MXN">MXN - Mexican Peso</option>
+                            <option value="NGN">NGN - Nigerian Naira</option>
+                            <option value="NLG">NLG - Dutch Guilder</option>
+                            <option value="NOK">NOK - Norwegian Krone</option>
+                            <option value="NPR">NPR - Nepalese Rupee</option>
+                            <option value="NZD">NZD - New Zealand Dollar</option>
+                            <option value="OMR">OMR - Omani Rial</option>
+                            <option value="PHP">PHP - Philippine Peso</option>
+                            <option value="PKR">PKR - Pakistani Rupee</option>
+                            <option value="PLN">PLN - Polish Złoty</option>
+                            <option value="PTE">PTE - Portuguese Escudo</option>
+                            <option value="QAR">QAR - Qatari Riyal</option>
+                            <option value="RON">RON - Romanian Leu</option>
+                            <option value="RSD">RSD - Serbian Dinar</option>
+                            <option value="RUB">RUB - Russian Ruble</option>
+                            <option value="SAR">SAR - Saudi Riyal</option>
+                            <option value="SEK">SEK - Swedish Krona</option>
+                            <option value="SGD">SGD - Singapore Dollar</option>
+                            <option value="SIT">SIT - Slovenian Tolar</option>
+                            <option value="SKK">SKK - Slovak Koruna</option>
+                            <option value="THB">THB - Thai Baht</option>
+                            <option value="TND">TND - Tunisian Dinar</option>
+                            <option value="TRY">TRY - Turkish Lira</option>
+                            <option value="UAH">UAH - Ukrainian Hryvnia</option>
+                            <option value="USD">USD - US Dollar</option>
+                            <option value="UZS">UZS - Uzbekistani Som</option>
+                            <option value="VND">VND - Vietnamese Dong</option>
+                            <option value="ZAR">ZAR - South African Rand</option>
+                        </select>
+                    </div>
+
+                    <button id="swap-btn" class="swap-btn" title="Swap currencies">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+
+                    <div class="currency-selector">
+                        <label for="to-currency">To</label>
+                        <select id="to-currency">
+                            <option value="AED">AED - UAE Dirham</option>
+                            <option value="ALL">ALL - Albanian Lek</option>
+                            <option value="AMD">AMD - Armenian Dram</option>
+                            <option value="ARS">ARS - Argentine Peso</option>
+                            <option value="ATS">ATS - Austrian Schilling</option>
+                            <option value="AUD">AUD - Australian Dollar</option>
+                            <option value="AZN">AZN - Azerbaijani Manat</option>
+                            <option value="BAM">BAM - Bosnia-Herzegovina Convertible Mark</option>
+                            <option value="BDT">BDT - Bangladeshi Taka</option>
+                            <option value="BEF">BEF - Belgian Franc</option>
+                            <option value="BGN">BGN - Bulgarian Lev</option>
+                            <option value="BHD">BHD - Bahraini Dinar</option>
+                            <option value="BRL">BRL - Brazilian Real</option>
+                            <option value="BYN">BYN - Belarusian Ruble</option>
+                            <option value="CAD">CAD - Canadian Dollar</option>
+                            <option value="CHF">CHF - Swiss Franc</option>
+                            <option value="CNY">CNY - Chinese Yuan</option>
+                            <option value="CYP">CYP - Cypriot Pound</option>
+                            <option value="CZK">CZK - Czech Koruna</option>
+                            <option value="DEM">DEM - German Mark</option>
+                            <option value="DKK">DKK - Danish Krone</option>
+                            <option value="EGP">EGP - Egyptian Pound</option>
+                            <option value="EEK">EEK - Estonian Kroon</option>
+                            <option value="ESP">ESP - Spanish Peseta</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="FIM">FIM - Finnish Markka</option>
+                            <option value="FRF">FRF - French Franc</option>
+                            <option value="GBP">GBP - British Pound</option>
+                            <option value="GEL">GEL - Georgian Lari</option>
+                            <option value="GHS">GHS - Ghanaian Cedi</option>
+                            <option value="HKD">HKD - Hong Kong Dollar</option>
+                            <option value="HRK">HRK - Croatian Kuna</option>
+                            <option value="HUF">HUF - Hungarian Forint</option>
+                            <option value="IDR">IDR - Indonesian Rupiah</option>
+                            <option value="ILS">ILS - Israeli Shekel</option>
+                            <option value="INR">INR - Indian Rupee</option>
+                            <option value="IEP">IEP - Irish Pound</option>
+                            <option value="ISK">ISK - Icelandic Króna</option>
+                            <option value="ITL">ITL - Italian Lira</option>
+                            <option value="JOD">JOD - Jordanian Dinar</option>
+                            <option value="JPY">JPY - Japanese Yen</option>
+                            <option value="KES">KES - Kenyan Shilling</option>
+                            <option value="KHR">KHR - Cambodian Riel</option>
+                            <option value="KWD">KWD - Kuwaiti Dinar</option>
+                            <option value="KZT">KZT - Kazakhstani Tenge</option>
+                            <option value="LAK">LAK - Lao Kip</option>
+                            <option value="LBP">LBP - Lebanese Pound</option>
+                            <option value="LKR">LKR - Sri Lankan Rupee</option>
+                            <option value="LVL">LVL - Latvian Lats</option>
+                            <option value="LTL">LTL - Lithuanian Litas</option>
+                            <option value="MAD">MAD - Moroccan Dirham</option>
+                            <option value="MDL">MDL - Moldovan Leu</option>
+                            <option value="MKD">MKD - Macedonian Denar</option>
+                            <option value="MMK">MMK - Myanmar Kyat</option>
+                            <option value="MNT">MNT - Mongolian Tugrik</option>
+                            <option value="MTL">MTL - Maltese Lira</option>
+                            <option value="MYR">MYR - Malaysian Ringgit</option>
+                            <option value="MXN">MXN - Mexican Peso</option>
+                            <option value="NGN">NGN - Nigerian Naira</option>
+                            <option value="NLG">NLG - Dutch Guilder</option>
+                            <option value="NOK">NOK - Norwegian Krone</option>
+                            <option value="NPR">NPR - Nepalese Rupee</option>
+                            <option value="NZD">NZD - New Zealand Dollar</option>
+                            <option value="OMR">OMR - Omani Rial</option>
+                            <option value="PHP">PHP - Philippine Peso</option>
+                            <option value="PKR">PKR - Pakistani Rupee</option>
+                            <option value="PLN">PLN - Polish Złoty</option>
+                            <option value="PTE">PTE - Portuguese Escudo</option>
+                            <option value="QAR">QAR - Qatari Riyal</option>
+                            <option value="RON">RON - Romanian Leu</option>
+                            <option value="RSD">RSD - Serbian Dinar</option>
+                            <option value="RUB">RUB - Russian Ruble</option>
+                            <option value="SAR">SAR - Saudi Riyal</option>
+                            <option value="SEK">SEK - Swedish Krona</option>
+                            <option value="SGD">SGD - Singapore Dollar</option>
+                            <option value="SIT">SIT - Slovenian Tolar</option>
+                            <option value="SKK">SKK - Slovak Koruna</option>
+                            <option value="THB">THB - Thai Baht</option>
+                            <option value="TND">TND - Tunisian Dinar</option>
+                            <option value="TRY">TRY - Turkish Lira</option>
+                            <option value="UAH">UAH - Ukrainian Hryvnia</option>
+                            <option value="USD">USD - US Dollar</option>
+                            <option value="UZS">UZS - Uzbekistani Som</option>
+                            <option value="VND">VND - Vietnamese Dong</option>
+                            <option value="ZAR">ZAR - South African Rand</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="convert-btn" class="convert-btn">
+                    <i class="fas fa-calculator"></i> Convert
+                </button>
+
+                <div class="result" id="result">
+                    <div class="result-amount" id="result-amount">1 USD = 0.85 EUR</div>
+                    <div class="result-rate" id="result-rate">Exchange Rate: 0.85</div>
+                    <div class="last-updated" id="last-updated">Last updated: Just now</div>
+                </div>
+            </div>
+
+            <div class="popular-rates">
+                <h3><i class="fas fa-star"></i> Popular Exchange Rates</h3>
+                <div class="rates-grid" id="rates-grid">
+                    <!-- Popular rates will be populated here -->
+                </div>
+            </div>
+
+            <div class="conversion-history" id="conversion-history">
+                <h3><i class="fas fa-history"></i> Recent Conversions</h3>
+                <div class="history-list" id="history-list">
+                    <!-- Conversion history will be populated here -->
+                </div>
+                <button id="clear-history" class="clear-history-btn" style="display: none;">
+                    <i class="fas fa-trash"></i> Clear History
+                </button>
+            </div>
+
+            <div class="keyboard-shortcuts">
+                <h3><i class="fas fa-keyboard"></i> Keyboard Shortcuts</h3>
+                <div class="shortcuts-grid">
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>Enter</kbd>
+                        <span>Convert currency</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>S</kbd>
+                        <span>Swap currencies</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>D</kbd>
+                        <span>Toggle theme</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Enter</kbd>
+                        <span>Convert currency</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li>Live exchange rates</li>
+                        <li>Dark mode support</li>
+                        <li>Real-time conversion</li>
+                        <li>Conversion history</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Tips</h4>
+                    <ul>
+                        <li>Click result to copy</li>
+                        <li>Click rates to set currencies</li>
+                        <li>Use keyboard shortcuts</li>
+                        <li>Rates auto-update every minute</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Powered by</h4>
+                    <p>Exchange Rate API</p>
+                    <p>Built with ❤️ using JavaScript</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Currency Converter. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
